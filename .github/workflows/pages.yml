@@ -18,6 +18,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned original evaluator for read-only validation
+        uses: actions/checkout@v4
+        with:
+          repository: genglinliu/PMBench
+          ref: e1093c470c8981daf522d4ef047a7c3a71e077d7
+          path: sources/upstream
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -27,7 +33,9 @@ jobs:
       - name: Verify saved derivatives and public projection
         run: |
           python study/check_seals.py
+          python study/controls.py
           python study/check_saved.py
+          python study/verify_source.py
           node --check website/app.mjs
           node study/check_site.mjs
           python study/check_seals.py
