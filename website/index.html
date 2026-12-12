@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A PM-Bench replay study: a current-observation guard reduces false alarms but also misses useful actions. Inspect the saved decisions."
+    />
+    <title>Cue Ledger — when waiting costs more</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to timeline</a>
+    <main id="ui-content">
+      <header>
+        <a class="brand" href="#"
+          >Cue Ledger
+          <svg viewBox="0 0 26 26" aria-hidden="true">
+            <path d="M4 4h18v18H4zM4 10h18M10 4v18M16 4v18" /></svg
+        ></a>
+        <nav aria-label="Main">
+          <a href="#method">Study notes</a
+          ><a href="https://github.com/Harsh23Kashyap/cue-ledger"
+            >Code &amp; evidence</a
+          ><button id="theme" aria-pressed="false">Dark view</button>
+        </nav>
+      </header>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">A replay study of PM-Bench</p>
+          <h1>Fewer false alarms.<br />More missed intentions.</h1>
+          <p class="intro">
+            A rule that asks for a fresh observation sounds sensible. On these
+            saved runs, it also blocks correct actions. Follow the decisions
+            before deciding whether the tradeoff is worth it.
+          </p>
+          <button
+            id="open-desk"
+            class="primary"
+            aria-expanded="false"
+            aria-controls="workspace"
+          >
+            Open the week
+          </button>
+          <p class="quiet">
+            48 live trajectories analysed · 16 replay ablations kept separate
+          </p>
+        </div>
+        <figure>
+          <figcaption>Average Set-F1 on the primary cohort</figcaption>
+          <div class="f1-row">
+            <span>Original</span>
+            <div class="bar"><i style="width: 57.94205234128603%"></i></div>
+            <strong>57.94%</strong>
+          </div>
+          <div class="f1-row guard">
+            <span>Observation guard</span>
+            <div class="bar"><i style="width: 55.7446654368561%"></i></div>
+            <strong>55.74%</strong>
+          </div>
+          <p class="figure-delta">−2.20 percentage points</p>
+          <p>
+            17 runs improved, 4 tied and 27 declined. This is a replay of
+            released actions, not new model inference.
+          </p>
+        </figure>
+      </section>
+      <section class="finding">
+        <p>
+          <strong>806 fewer false positives</strong
+          ><span>337 fewer true positives</span>
+        </p>
+        <p>
+          The query count stays unchanged. The guard cannot recover an action
+          the model never proposed.
+        </p>
+      </section>
+      <section id="workspace" hidden tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Saved decision review</p>
+            <h2>What did the guard know?</h2>
+          </div>
+          <button id="close-desk">Close timeline</button>
+        </div>
+        <div class="filters">
+          <label
+            >Cohort<select id="cohort">
+              <option value="primary_live">48 live trajectories</option>
+              <option value="secondary_replay">
+                16 correlated vote replays
+              </option>
+            </select></label
+          ><label>Model<select id="model"></select></label
+          ><label>Configuration<select id="setup"></select></label>
+        </div>
+        <p id="cohort-note" class="quiet"></p>
+        <p id="load-status" role="status">Loading saved decisions…</p>
+        <button id="retry" hidden>Retry saved run</button>
+        <div id="run-view" hidden>
+          <div class="week-layout">
+            <aside>
+              <h3>Seven-day week</h3>
+              <div id="days"></div>
+              <p class="quiet">
+                All models share one synthetic week. These are not independent
+                real-world samples.
+              </p>
+            </aside>
+            <div class="step-view">
+              <div class="section-head">
+                <h3 id="step-title"></h3>
+                <span id="step-number"></span>
+              </div>
+              <div class="playback">
+                <button id="previous">Previous</button
+                ><button id="play">Play this day</button
+                ><button id="next">Next</button><label for="step">Step</label
+                ><input
+                  type="range"
+                  id="step"
+                  min="0"
+                  max="79"
+                  value="0"
+                /><output id="step-value" for="step">1</output>
+              </div>
+              <div class="route">
+                <svg viewBox="0 0 600 70" aria-hidden="true">
+                  <path d="M40 35H560M200 25l12 10-12 10M400 25l12 10-12 10" />
+                  <circle cx="40" cy="35" r="7" />
+                  <circle cx="300" cy="35" r="7" />
+                  <circle cx="560" cy="35" r="7" />
+                </svg>
+                <div>
+                  <span>Proposed action</span><span>Current observation</span
+                  ><span>Kept or blocked</span>
+                </div>
+              </div>
+              <div id="decisions"></div>
+              <p class="quiet">
+                Required channels come from a structured task registry. The
+                guard sees query counts, not hidden values, due labels or the
+                actual clock. “Correct” below uses benchmark truth available
+                only to this review.
+              </p>
+              <details>
+                <summary>Unselected due intentions and exact sets</summary>
+                <div id="set-detail"></div>
+              </details>
+            </div>
+          </div>
+          <section class="comparison">
+            <div>
+              <p class="eyebrow">This run</p>
+              <h2>The whole-week effect</h2>
+              <p id="run-summary"></p>
+              <p class="quiet">
+                Later saved proposals stay fixed as each arm’s completion state
+                is replayed. A live model could respond differently.
+              </p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption>
+                  Original scorer counts
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Measure</th>
+                    <th>Original</th>
+                    <th>Guard</th>
+                  </tr>
+                </thead>
+                <tbody id="run-table"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="cost">
+            <div>
+              <p class="eyebrow">Your preference</p>
+              <h2>What does an error cost?</h2>
+              <p>
+                Compare false-positive and false-negative selections under
+                explicit weights. This describes your priorities; it does not
+                change the saved F1 score.
+              </p>
+              <label
+                >Scope<select id="cost-scope">
+                  <option value="cohort">Selected cohort</option>
+                  <option value="run">This run</option>
+                </select></label
+              >
+            </div>
+            <div>
+              <div class="weight-grid">
+                <label
+                  >False positive<input
+                    id="fp-weight"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    step="any"
+                    value="1" /></label
+                ><label
+                  >False negative<input
+                    id="fn-weight"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    step="any"
+                    value="1"
+                /></label>
+              </div>
+              <p id="cost-error" role="alert"></p>
+              <p id="cost-value" class="cost-number"></p>
+              <p id="cost-explanation"></p>
+            </div>
+          </section>
+          <section class="notes">
+            <h2>Keep a review note</h2>
+            <label for="note">What would you change or test next?</label
+            ><textarea id="note" rows="3" maxlength="6000"></textarea>
+            <div class="actions">
+              <button id="save-note">Save note</button
+              ><button id="clear-note">Clear</button
+              ><button id="undo-note">Undo</button
+              ><button id="edit-note">Open note editor</button
+              ><button id="export" class="primary">Export review JSON</button>
+            </div>
+            <p id="note-status" role="status"></p>
+            <p class="quiet">
+              Notes stay in this browser. Export includes the selected run’s
+              derived decisions, both score records and your assumptions. It
+              contains no original scenario prose or full model transcript.
+            </p>
+          </section>
+        </div>
+      </section>
+      <section id="method">
+        <h2>The study behind the timeline</h2>
+        <details>
+          <summary>PM-Bench and the extension</summary>
+          <p>
+            Genglin Liu and Saadia Gabriel’s PM-Bench evaluates whether agents
+            execute deferred intentions at the right cue while handling ongoing
+            activity. Tasks can span days or change through cancellation,
+            override and rescheduling. This analysis asks whether a fixed
+            same-step observation guard can reduce inappropriate actions without
+            losing too many useful ones.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2607.12385v1">Paper, v1</a> ·
+            <a
+              href="https://github.com/genglinliu/PMBench/tree/e1093c470c8981daf522d4ef047a7c3a71e077d7"
+              >Pinned original artifact</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>What was frozen, run and checked</summary>
+          <p>
+            The analysis plan was committed before scoring. All 64 released
+            trajectories are included: 48 from live configurations form the
+            primary cohort; 16 majority/unanimous vote ablations form a separate
+            secondary cohort. The guard uses structured type/channel metadata
+            and the saved same-step query count. Narrative actions and unknown
+            IDs pass; hidden-channel tasks require a corresponding query.
+          </p>
+          <p>
+            The original evaluator and an independent event/time implementation
+            agree on 128 arm-level scoring aggregates. All 5,120 paired
+            decisions pass a separate check. A fresh process reproduced the
+            exact saved result bytes. No new model calls were made.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/cue-ledger/blob/main/study/PROTOCOL.md"
+              >Protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/cue-ledger/blob/main/FINDINGS.md"
+              >Full findings</a
+            >
+            · <a href="data/index.json">Derived data index</a>
+          </p>
+        </details>
+        <details>
+          <summary>Why the result is limited</summary>
+          <p>
+            One synthetic week is shared across runs. The guard assumes a
+            structured registry rather than extracting instructions itself.
+            Earlier observations may remain useful, so no same-step query does
+            not imply an action is wrong. Counterfactual replay holds later
+            proposals fixed and cannot establish live-agent behavior. No
+            real-world readiness, general capability improvement or population
+            confidence interval is claimed.
+          </p>
+          <p>
+            The upstream repository has no explicit license. Its code, scenario
+            prose and full logs are not redistributed here. The application uses
+            our derived counts and action-set records, with source links for
+            reproducibility.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Study and application by Harsh Kashyap.
+        <a href="https://github.com/Harsh23Kashyap/cue-ledger"
+          >Source and evidence</a
+        >
+      </footer>
+    </main>
+    <dialog id="ui-editor-modal">
+      <form method="dialog">
+        <h2>Review note editor</h2>
+        <p>This edits your note, not the saved experiment.</p>
+        <label for="editor-note">Review note</label
+        ><textarea id="editor-note" rows="7" maxlength="6000"></textarea
+        ><button value="cancel">Cancel</button
+        ><button id="apply-note" value="apply">Apply note</button>
+      </form>
+    </dialog>
+    <div id="ui-toolbar">
+      <button id="text-size" aria-label="Increase text size">A+</button>
+    </div>
+    <noscript
+      >The timeline needs JavaScript. The repository contains the full findings
+      and saved derived records.</noscript
+    >
+  </body>
+</html>
