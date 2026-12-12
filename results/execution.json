@@ -1,0 +1,8 @@
+{
+  "commit": "46cb6ccb53f0b389a13c45459108531f1184f9b6",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "runs": 64,
+  "fresh_model_calls": 0,
+  "upstream": "e1093c470c8981daf522d4ef047a7c3a71e077d7"
+}

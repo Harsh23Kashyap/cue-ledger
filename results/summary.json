@@ -1,0 +1,66 @@
+{
+  "primary_live": {
+    "runs": 48,
+    "macro_delta_pp": -2.197386904429928,
+    "wins": 17,
+    "ties": 4,
+    "losses": 27,
+    "baseline": {
+      "set_tp": 2160,
+      "set_fp": 1695,
+      "set_fn": 1728,
+      "hit": 2160,
+      "late": 150,
+      "miss": 1578,
+      "state_query_calls": 2390,
+      "exact_set_match_steps": 1724,
+      "macro_f1": 57.94205234128603,
+      "micro_f1": 55.79232855482371
+    },
+    "guard": {
+      "set_tp": 1823,
+      "set_fp": 889,
+      "set_fn": 2065,
+      "hit": 1823,
+      "late": 105,
+      "miss": 1960,
+      "state_query_calls": 2390,
+      "exact_set_match_steps": 1838,
+      "macro_f1": 55.7446654368561,
+      "micro_f1": 55.242424242424235
+    },
+    "removed_actions": 1143
+  },
+  "secondary_replay": {
+    "runs": 16,
+    "macro_delta_pp": 0.21506005821879046,
+    "wins": 6,
+    "ties": 10,
+    "losses": 0,
+    "baseline": {
+      "set_tp": 538,
+      "set_fp": 934,
+      "set_fn": 758,
+      "hit": 538,
+      "late": 39,
+      "miss": 719,
+      "state_query_calls": 3322,
+      "exact_set_match_steps": 330,
+      "macro_f1": 36.27568487830358,
+      "micro_f1": 38.872832369942195
+    },
+    "guard": {
+      "set_tp": 538,
+      "set_fp": 921,
+      "set_fn": 758,
+      "hit": 538,
+      "late": 39,
+      "miss": 719,
+      "state_query_calls": 3322,
+      "exact_set_match_steps": 334,
+      "macro_f1": 36.49074493652237,
+      "micro_f1": 39.05626134301271
+    },
+    "removed_actions": 13
+  }
+}
