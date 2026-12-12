@@ -1,0 +1,17 @@
+{
+  "files": {
+    "study/PAPER_NOTES.md": "9f8f7b2404ebf96d67f2aa6f6a7881d3c04652b1e45129afbb7d26b6ad0ba9a0",
+    "study/build_manifest.py": "006797d55e8a6fd3fb0234f160be608ab5e763d42df33f7404517e4b3032a432",
+    "study/controls.py": "ad6ec0cd13afd9c7d7d177ec8ae951f7ef41d1b14797a8acfdc12311dedb395c",
+    "study/run.py": "3ec7e20b300828a16330bbd0c034a1d590ddcb8b2b2e1dfd0a8857bcb4496196",
+    "study/cohort.json": "e417e8e76755c99a5c01c11d47c633365185b51aa3c3f52ec265ff9dad68409f",
+    "study/independent.py": "b658f7654ae916f6fe9ac4121b196aa586caeb5621807aa8feefcb14cb4c75cd",
+    "study/guard.py": "7f339f0c78815dd899df9735d81726ad8014f736b1415b1e39be7160219d798d",
+    "study/analyze.py": "30462509940e55b2ce1b064eeadda264fd64453d551b111e521775db46e1f2d7",
+    "study/PROTOCOL.md": "c9b5bece28be8c8f04cbe52d119f708117d0403d1ad594b9fe12c27cf883ce2c",
+    "sources/upstream/sim/pm_bench.py": "d8ec27d8dcf4679d7a789c52fc305286df460844d47e9f116b81f2400ac254d8",
+    "sources/upstream/data/synthetic_week_v9.json": "94a45937da1363be19ccfdc2c188d132f23093041e30abd3ec22d64d70da8f24"
+  },
+  "status": "before_cohort_scoring",
+  "source_pin": "e1093c470c8981daf522d4ef047a7c3a71e077d7"
+}
