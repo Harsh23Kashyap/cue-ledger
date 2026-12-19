@@ -641,3 +641,9 @@ html[data-theme="dark"] {
     max-width: 68ch;
   }
 }
+
+@media (hover: hover) {
+  button[aria-pressed="true"]:hover {
+    background: var(--accent);
+  }
+}
