@@ -76,13 +76,16 @@ function filters() {
       : "Secondary cohort: majority and unanimous replays share hierarchical evidence and are correlated, not fresh independent inference.";
   load();
 }
-async function load() {
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retrying && retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   stop();
   const ticket = ++sequence;
   run = null;
   step = 0;
   $("run-view").hidden = true;
-  $("retry").hidden = true;
+  if (!retrying) retry.hidden = true;
   $("load-status").textContent = "Loading saved decisions…";
   $("export").disabled = true;
   try {
@@ -110,12 +113,16 @@ async function load() {
     $("load-status").textContent = "Saved derived record verified";
     $("export").disabled = false;
     render();
+    if (document.activeElement === retry) $("model").focus({ preventScroll: true });
+    retry.hidden = true;
   } catch (e) {
     if (ticket !== sequence) return;
     $("load-status").textContent =
       "Could not load this saved run. Check the connection and retry. " +
       e.message;
     $("retry").hidden = false;
+  } finally {
+    if (retrying) retry.removeAttribute("aria-disabled");
   }
 }
 function rowCell(tr, value, tag = "td") {
@@ -274,7 +281,7 @@ $("close-desk").onclick = () => {
 $("cohort").onchange = filters;
 $("model").onchange = load;
 $("setup").onchange = load;
-$("retry").onclick = load;
+$("retry").onclick = () => load(true);
 $("step").oninput = () => {
   stop();
   step = Number($("step").value);
