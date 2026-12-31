@@ -388,7 +388,7 @@ $("text-size").onclick = () => {
   $("text-size").textContent = large ? "A−" : "A+";
   $("text-size").setAttribute(
     "aria-label",
-    large ? "Restore text size" : "Increase text size",
+    large ? "A− Restore text size" : "A+ Increase text size",
   );
 };
 try {
