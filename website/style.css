@@ -647,3 +647,11 @@ html[data-theme="dark"] {
     background: var(--accent);
   }
 }
+
+@media (max-width: 380px) {
+  .opening > *, .week-layout > *, #days > * { min-width: 0; }
+  h1, p, button { overflow-wrap: anywhere; }
+  #days button { max-width: 100%; }
+  #cost-scope { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  header, header nav { flex-wrap: wrap; }
+}
